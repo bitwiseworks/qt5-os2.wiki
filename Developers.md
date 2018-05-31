@@ -1,6 +1,6 @@
 This section contains information related to developing Qt on OS/2.
 
-# Repository Structure
+## Repository Structure
 
 The original Qt source code is hosted in a number of git repositories with URLs like `git://code.qt.io/qt/PROJECT.git` where PROJECT is one of numerous Qt modules (`qt5`, `qtbase` etc). The web interface for these repositories is available at http://code.qt.io/cgit/qt/.
 
@@ -10,5 +10,59 @@ The `vendor` branch then becomes a starting point and a future merge source for 
 
 Once a new OS/2 release of Qt is out, it is tagged as `vX.Y.Z[.NNN]-os2` where X.Y.Z is the Qt version number this release is based on. Note that the optional NNN part which is a sequential number used if there is more than one OS/2 release of a given Qt version. This is possible because we try to provide new OS/2 releases as soon as we can, without waiting until all Qt features are implemented on OS/2, and for this reason our release cycle will most likely not match the Qt release cycle.
 
+### Adding a new OS/2 repository for a Qt module
 
+Let's assume the Qt module name is PROJECT and the starting point for the OS/2 work is vX.Y.Z. The main trick here is to use `git reset` to squash all commits into one (we cannot use `git merge --squash` here as it won't work for empty repositories without any commits). Note that we could also unpack the original tarball here and add everything to our repository with `git add .`, but this is not as good as `git reset` (or as `git merge --sauash` if we could do it) because some information is lost when creating tarballs out of git repositories. For example, we would lose original commits recoded for git submodules (if there are any) as well as all files marked with a `git-ignore` attribute in `.gitattributes` (there might be a plenty). Using `git reset` ensures all this information is preserved in our squashed commit.
 
+1. Create an empty repository at GitHub named `PROJECT-os2` and clone it locally
+1. Link it to the Qt repository: `git remote add upstream git://code.qt.io/qt/PROJECT.git`
+1. Fetch all original commits w/o tags (to avoid name clashes): `git fetch upstream --no-tags`
+1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
+1. Inspect the output and record the original commit NNNN matching vX.Y.Z
+1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
+1. Drop HEAD to make the repository empty again (w/o commits): `git update-ref -d HEAD`
+1. Create the initial commit: `git commit`
+1. Use the following commit message (replace X.Y.Z, PROJECT and NNNN with **real** values):
+```
+vendor: Import vX.Y.Z.
+
+Source URL:    git://code.qt.io/qt/PROJECT.git
+Source Commit: NNNN
+```
+1. Tag the result: `git tag vX.Y.Z`
+1. Push it to GitHub: `git push --tags`
+1. Create a vendor branch and check it out: `git checkout -b vendor --track origin/vendor`
+1. Push it to GitHub: `git push`
+1. Switch back to master (if needed): `git checkout master`
+
+### Importing a new version of a Qt module to an OS/2 repository
+
+This is similar to adding a new repository but there are a few differences. Note that we cannot use `git merge --squash` here as well, because it can only squash from the beginning of the history while we need the previous import as a starting point. Therefore we have to use the `git reset` trick again. Let's assume that you have our GitHub repository `PROJECT-os2` already checked out and `upstream` that points to the original PROJECT repository is already set up.
+
+1. Switch to the vendor branch: `git checkout vendor`
+1. Fetch all new upstream commits w/o tags (to avoid name clashes): `git fetch upstream --no-tags`
+1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
+1. Inspect the output and record the original commit NNNN matching vX.Y.Z
+1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
+1. Reset HEAD back to what it was before (to restore our history): `git reset --soft ORIG_HEAD`
+1. Commit the result: `git commit`
+1. Use the following commit message (replace X.Y.Z, PROJECT and NNNN with **real** values):
+```
+vendor: Import vX.Y.Z.
+
+Source URL:    git://code.qt.io/qt/PROJECT.git
+Source Commit: NNNN
+```
+1. Tag the result: `git tag vX.Y.Z`
+1. Push it to GitHub: `git push --tags`
+1. Switch back to master (if needed): `git checkout master`
+
+If you also want to merge the new upstream version to the master branch, then also do the following (assumes the master branch):
+
+1. Merge everything since last time it was done: `git merge vendor`
+1. Commit the result: `git commit`
+1. Use the following commit message (replace X.Y.Z with **real** values):
+```
+master: Merge vendor vX.Y.Z.
+```
+1. Push it to GitHub: `git push`
