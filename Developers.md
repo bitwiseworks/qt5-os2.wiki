@@ -66,3 +66,20 @@ If you also want to merge the new upstream version to the master branch, then al
 master: Merge vendor vX.Y.Z.
 ```
 1. Push it to GitHub: `git push`
+
+## Building Qt
+
+The original instructions for building Qt 5 from the Git repository are located [here](http://wiki.qt.io/Building_Qt_5_from_Git). They are, for the most part, applicable to OS/2 as well so read them first. Below is a typical list of steps that takes OS/2 specifics into account.
+
+1. Install necessary packages:  
+`yum install gcc ...` (to be filled in later)
+1. Clone the repository: `git clone https://github.com/bitwiseworks/qt5-os2.git qt5`
+1. Go to the cloned directory: `cd qt5`
+1. Initialize the submodules: `sh init-repository-os2.sh [--branch]`  
+The `--branch` option is only necessary if you are a developer who intends to push submodule commits to their respective branches from `.gitmodules`.
+1. Create a shadow build directory:  
+`cd ..; mkdir qt5-dev-build; cd qt5-dev-build`
+1. Configure the build (from the shadow build directory):  
+`sh ../qt5/configure -developer-build -opensource -nomake examples -nomake tests`  
+The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests.
+1. Make it: `make -jN` (where `N` is the number of CPUs on your machine).
