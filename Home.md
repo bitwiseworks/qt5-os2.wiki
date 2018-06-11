@@ -1,6 +1,6 @@
 ## Welcome to Qt 5 for OS/2!
 
-Qt 5 for OS/2 is a project on porting the [Qt software development framework](https://www.qt.io) version 5 to the OS/2 operating system. The original Qt project is developed by [The Qt Company](https://www.qt.io/company/) which is not affiliated with bww bitwise works GmbH or this project's contributors in any way.
+Qt 5 for OS/2 is a project on porting the [Qt software development framework](https://www.qt.io) version 5 to the OS/2 operating system. Note that the original Qt project is developed by [The Qt Company](https://www.qt.io/company/) which is not affiliated with bww bitwise works GmbH or this project's contributors in any way.
 
 Currently, the project is in its early alpha development phase. You may download the latest version of the project roadmap [in PDF format](https://github.com/bitwiseworks/qt5-os2/blob/master/Qt%205%20for%20OS2%20roadmap.pdf).
 
@@ -8,4 +8,4 @@ For a bird-eye view of the current progress, please check [our GitHub card-style
 
 ## Sponsoring
 
-While working on this project, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts: we need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. 
+While working on Qt 5 for OS/2, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts. We need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. 
