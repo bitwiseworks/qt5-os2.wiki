@@ -5,3 +5,7 @@ Qt 5 for OS/2 is a project on porting the [Qt software development framework](ht
 Currently, the project is in its early alpha development phase. You may download the latest version of the project roadmap [in PDF format](https://github.com/bitwiseworks/qt5-os2/blob/master/Qt%205%20for%20OS2%20roadmap.pdf).
 
 For a bird-eye view of the current progress, please check [our GitHub card-style projects for Qt 5](https://github.com/orgs/bitwiseworks/projects?query=is%3Aopen+%5BQt+5%5D+sort%3Aname-asc).
+
+## Sponsoring
+
+While working on this project, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts: we need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. 
