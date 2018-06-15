@@ -10,7 +10,7 @@ Note that the original Qt 5 source code is broken into several git submodules wh
 
 | Repository | Description | Issues | Commit History |
 | -----------| ----------- | ------ | -------------- |
-| [qt5-os2](https://github.com/bitwiseworks/qt5-os2) (this one) | parent repository that brings all modules together | [visit >](https://github.com/bitwiseworks/qt5-os2/issues) | [visit >](https://github.com/bitwiseworks/qt5-os2/commits/master) |
+| [qt5-os2](https://github.com/bitwiseworks/qt5-os2) (this one) | parent repository that brings all modules together | [visit >](https://github.com/bitwiseworks/qt5-os2/issues) | [visit >](https://github.com/bitwiseworks/qt5-os2/commits/master) |
 | [qtbase-os2](https://github.com/bitwiseworks/qtbase-os2) | submodule with basic Qt classes (Core, GUI, Network, Tools) | [visit >](https://github.com/bitwiseworks/qtbase-os2/issues) | [visit >](https://github.com/bitwiseworks/qtbase-os2/commits/master) |
 
 If you need to file a bug report, please use the issue tracker of a repository matching the respective Qt module using a link from the table above. If you want to check all OS/2-specific code changes please visit the commit history of each repository.
