@@ -6,6 +6,15 @@ Currently, the project is in its early alpha development phase. You may download
 
 For a bird-eye view of the current progress, please check [our GitHub card-style projects for Qt 5](https://github.com/orgs/bitwiseworks/projects?query=is%3Aopen+%5BQt+5%5D+sort%3Aname-asc).
 
+Note that the original Qt 5 source code is broken into several git submodules where each submodule is a git repository of its own and represents one or more Qt modules. We follow the same practice and add our own git submodules for each Qt module we port to OS/2. Currently, we have the following Qt 5 repositories:
+
+| Repository | Description | Issues | Commit History |
+| -----------| ----------- | ------ | -------------- |
+| [qt5-os2](https://github.com/bitwiseworks/qt5-os2) (this one) | parent repository that brings all modules together | [visit >](https://github.com/bitwiseworks/qt5-os2/issues) | [visit >](https://github.com/bitwiseworks/qt5-os2/commits/master) |
+| [qtbase-os2](https://github.com/bitwiseworks/qtbase-os2) | submodule with basic Qt classes (Core, GUI, Network, Tools) | [visit >](https://github.com/bitwiseworks/qtbase-os2/issues) | [visit >](https://github.com/bitwiseworks/qtbase-os2/commits/master) |
+
+If you need to file a bug report, please use the issue tracker of a repository matching the respective Qt module using a link from the table above. If you want to check all OS/2-specific code changes please visit the commit history of each repository.
+
 ## Sponsoring
 
 While working on Qt 5 for OS/2, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts. We need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. 
