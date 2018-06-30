@@ -71,8 +71,10 @@ master: Merge vendor vX.Y.Z.
 
 The original instructions for building Qt 5 from the Git repository are located [here](http://wiki.qt.io/Building_Qt_5_from_Git). They are, for the most part, applicable to OS/2 as well so read them first. Below is a typical list of steps that takes OS/2 specifics into account.
 
-1. Install necessary packages:  
-`yum install gcc ...` (to be filled in later)
+1. Install mandatory packages:  
+`yum install dash-sh gcc gcc-wlink gcc-wrc make git gawk libc-devel libcx-devel` 
+1. Install packages necessary to auto-enable common Qt features:  
+`yum install zlib-devel libicu-devel libjpeg-devel libpng-devel freetype-devel fontconfig-devel openssl-devel cups-devel sqlite-devel` 
 1. Clone the repository: `git clone https://github.com/bitwiseworks/qt5-os2.git qt5`
 1. Go to the cloned directory: `cd qt5`
 1. Initialize the submodules: `sh init-repository-os2.sh [--branch]`  
@@ -80,6 +82,6 @@ The `--branch` option is only necessary if you are a developer who intends to pu
 1. Create a shadow build directory:  
 `cd ..; mkdir qt5-dev-build; cd qt5-dev-build`
 1. Configure the build (from the shadow build directory):  
-`sh ../qt5/configure -developer-build -opensource -nomake examples -nomake tests`  
-The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests.
+`sh ../qt5/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -sqlite`  
+The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests. The `-sqlite` option is needed to enable using system-provided SQLite3 DLLs.
 1. Make it: `make -jN` (where `N` is the number of CPUs on your machine).
