@@ -82,6 +82,6 @@ The `--branch` option is only necessary if you are a developer who intends to pu
 1. Create a shadow build directory:  
 `cd ..; mkdir qt5-dev-build; cd qt5-dev-build`
 1. Configure the build (from the shadow build directory):  
-`sh ../qt5/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -sqlite`  
-The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests. The `-sqlite` option is needed to enable using system-provided SQLite3 DLLs.
+`sh ../qt5/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -sqlite -no-opengl`  
+The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests. The `-sqlite` option is needed to enable using system-provided SQLite3 DLLs. The `-no-opengl` option disables the OpenGL support and is a must for now (see https://github.com/bitwiseworks/qtbase-os2/issues/12 for details).
 1. Make it: `make -jN` (where `N` is the number of CPUs on your machine).
