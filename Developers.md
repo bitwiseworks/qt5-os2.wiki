@@ -72,7 +72,7 @@ master: Merge vendor vX.Y.Z.
 The original instructions for building Qt 5 from the Git repository are located [here](http://wiki.qt.io/Building_Qt_5_from_Git). They are, for the most part, applicable to OS/2 as well so read them first. Below is a typical list of steps that takes OS/2 specifics into account.
 
 1. Install mandatory packages:  
-`yum install dash-sh gcc gcc-wlink gcc-wrc make git gawk libc-devel libcx-devel` 
+`yum install dash-sh gcc gcc-wlink gcc-wrc make perl git gawk libc-devel libcx-devel` 
 1. Install packages necessary to auto-enable common Qt features:  
 `yum install zlib-devel libicu-devel libjpeg-devel libpng-devel freetype-devel fontconfig-devel openssl-devel cups-devel sqlite-devel` 
 1. Clone the repository: `git clone https://github.com/bitwiseworks/qt5-os2.git qt5`
