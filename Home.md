@@ -20,6 +20,6 @@ If you need to file a bug report, please use the issue tracker of a repository m
 While working on Qt 5 for OS/2, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts. We need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. You can also be one of our [patreons ](https://www.patreon.com/bwwbitwiseworks) or sponsor through the [OS/2 VOICE button](https://www.paypal.com/webapps/shoppingcart?flowlogging_id=67464cf0be3ac&mfid=1535615231422_67464cf0be3ac#/checkout/openButton).
 
 ### Sponsoring donation meter
-Below you find the current state of all fundraising campaigns to port Qt 5 to OS/2  
+Below you find the current state of all fund raising campaigns to port Qt 5 to OS/2  
 We estiminated that we need around 42000 €.  
-As of 31.08.2018 we collected 12866 € which is 31% of the needed money.
+As of 14.09.2018 we collected 12916 € which is 31% of the needed money.
