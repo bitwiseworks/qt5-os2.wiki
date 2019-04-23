@@ -15,6 +15,10 @@ Note that the original Qt 5 source code is broken into several git submodules wh
 
 If you need to file a bug report, please use the issue tracker of a repository matching the respective Qt module using a link from the table above. If you want to check all OS/2-specific code changes please visit the commit history of each repository.
 
+## Current status
+
+On April, 21, 2019, we released the first alpha demo containing two example Qt 5 GUI applications which can be run on OS/2. More information about it as well as the download link is available [here](https://www.patreon.com/posts/26257093). 
+
 ## Sponsoring
 
 While working on Qt 5 for OS/2, we are glad to know that our work is being partly sponsored by the grateful OS/2 community. Given the scale of this project and all other OS/2 projects that we work on, and also the fact that the OS/2 world has limited financial resources nowadays, every penny counts. We need to pay our full-time and part-time developers for their hard work. So any contribution is highly appreciated! To do so, please visit our [online shop](https://www.bitwiseworks.com/shop/index.php) where you can buy development units of a preferred value. You can also be one of our [patreons ](https://www.patreon.com/bwwbitwiseworks) or sponsor through the [OS/2 VOICE button](https://www.paypal.com/webapps/shoppingcart?flowlogging_id=67464cf0be3ac&mfid=1535615231422_67464cf0be3ac#/checkout/openButton).
