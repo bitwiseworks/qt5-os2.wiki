@@ -85,3 +85,27 @@ The `--branch` option is only necessary if you are a developer who intends to pu
 `sh ../qt5/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -sqlite -no-opengl`  
 The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests. The `-sqlite` option is needed to enable using system-provided SQLite3 DLLs. The `-no-opengl` option disables the OpenGL support and is a must for now (see https://github.com/bitwiseworks/qtbase-os2/issues/12 for details).
 1. Make it: `make -jN` (where `N` is the number of CPUs on your machine).
+
+## Debugging Qt
+
+Qt 5 comes with the built-in logging facility available to applications (see `QLoggingCategory`, `qCDebug` and friends). The logging facility groups log messages into user-defined categories and assigns them one of predefined severity levels (debug, info, warning, critical and fatal) using respective `qCXxx` calls. The default message handler prints log messages to the console. The user may control which severity levels for which categories are enabled using the environment `QT_LOGGING_RULES` variable which has a very simple syntax: a semicolon separated list of  `<category_name>[.<level>]=true|false` entries. Category names may contain an asterisk to perform wildcard matching: E.g.
+```
+QT_LOGGING_RULES="*.debug=false;my.category.debug=true"
+```
+
+This logging facility is used by various parts of Qt itself to provide means to debug it. This kind of logging is usually available both in release and debug builds of Qt but the `debug` severity level is usually disabled by default and needs to be explicitly enabled using `QT_LOGGING_RULES`. A good start is just to set a detailed  message format and enable everything to be logged, like this:
+```
+QT_MESSAGE_PATTERN="[%{pid}-%{threadid}:%{time HH:mm:ss.zzz}] %{function}:%{line}:${category}: %{message}"
+QT_LOGGING_RULES="*=true"
+```
+Then you may disable categories and levels you don't need with a more specific `QT_LOGGING_RULES` setting.
+
+The OS/2 code in Qt also employs this technique. However, due to the lack of the trace severity level in Qt, we use the debug level to log very frequent messages (e.g. PM message flow) and the info level for less verbose messages (which are still useful only for debugging). For this reason, we disable both `debug` and `info` levels for our categories by default and they need to be explicitly enabled to become visible. The OS/2 code defines the following categories:
+
+|Category|Purpose|
+|--------|-----|
+|qt.core.events|General Qt event flow (only in `debug` level)| 
+|qt.qpa.windows|PM window creation and management (`debug` is not currently used)|
+|qt.qpa.backingstore|Raster window composition details, `debug` enables PNG creation for each paint event|
+|qt.qpa.events|Qt event flow for PM windows, `debug` enables frequent events like paint, resize, mouse and keyboard|
+|qt.qpa.messages|PM message flow (only in `debug` level)|
