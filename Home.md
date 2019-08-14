@@ -17,7 +17,7 @@ If you need to file a bug report, please use the issue tracker of a repository m
 
 ## Current status
 
-On April, 21, 2019, we released the first alpha demo containing two example Qt 5 GUI applications which can be run on OS/2. More information about it as well as the download link is available [here](https://www.patreon.com/posts/26257093). 
+On August, 14, 2019, we released the first beta version of Qt 5 that contains a complete port of the QtBase module including all of its standard Qt demos and examples to play with. Release notes and installation instructions are available [here](https://github.com/bitwiseworks/qtbase-os2/blob/v5.11.0-os2-b1/README.md).
 
 ## Sponsoring
 
