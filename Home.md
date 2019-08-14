@@ -17,7 +17,7 @@ If you need to file a bug report, please use the issue tracker of a repository m
 
 ## Current status
 
-On August, 14, 2019, we released the first beta version of Qt 5 that contains a complete port of the QtBase module including all of its standard Qt demos and examples to play with. Release notes and installation instructions are available [here](https://github.com/bitwiseworks/qtbase-os2/blob/v5.11.0-os2-b1/README.md).
+On August, 14, 2019, we released the first beta version of Qt 5 that contains a complete port of the QtBase module including all of its standard Qt demos and examples to play with. Release notes and installation instructions are available [here](https://github.com/bitwiseworks/qtbase-os2/releases/tag/v5.11.0-os2-b1).
 
 ## Sponsoring
 
