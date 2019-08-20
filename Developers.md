@@ -59,13 +59,15 @@ Source Commit: NNNN
 
 If you also want to merge the new upstream version to the master branch, then also do the following (assumes the master branch):
 
+1. Create a branch for the **previous** version (for hot fixes & back-ports): `git branch X'.Y'.Z'`
 1. Merge everything since last time it was done: `git merge vendor`
 1. Commit the result: `git commit`
 1. Use the following commit message (replace X.Y.Z with **real** values):
 ```
 master: Merge vendor vX.Y.Z.
 ```
-4. Push it to GitHub: `git push`
+5. Push it to GitHub: `git push`
+1. Push the previous version's branch to GitHub: `git push -u origin X'.Y'.Z'`
 
 ## Building Qt
 
