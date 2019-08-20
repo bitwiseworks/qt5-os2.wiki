@@ -64,7 +64,11 @@ If you also want to merge the new upstream version to the master branch, then al
 1. Commit the result: `git commit`
 1. Use the following commit message (replace X.Y.Z with **real** values):
 ```
-master: Merge vendor vX.Y.Z.
+Merge vendor vX.Y.Z.
+
+Conflicts resolved:
+    ....
+    (conflicting file listing from the standard merge message, if any)
 ```
 5. Push it to GitHub: `git push`
 1. Push the previous version's branch to GitHub: `git push -u origin X'.Y'.Z'`
