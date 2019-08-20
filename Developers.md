@@ -16,9 +16,9 @@ Let's assume the Qt module name is PROJECT and the starting point for the OS/2 w
 
 1. Create an empty repository at GitHub named `PROJECT-os2` and clone it locally
 1. Link it to the Qt repository: `git remote add upstream git://code.qt.io/qt/PROJECT.git`
-1. Fetch all original commits w/o tags (to avoid name clashes): `git fetch upstream --no-tags`
 1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
 1. Inspect the output and record the original commit NNNN matching vX.Y.Z
+1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream --no-tags NNNN` (note that NNNN must be a full hex commit name)
 1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
 1. Drop HEAD to make the repository empty again (w/o commits): `git update-ref -d HEAD`
 1. Create the initial commit: `git commit`
@@ -29,8 +29,8 @@ vendor: Import vX.Y.Z.
 Source URL:    git://code.qt.io/qt/PROJECT.git
 Source Commit: NNNN
 ```
-1. Tag the result: `git tag vX.Y.Z`
-1. Push it to GitHub: `git push --tags`
+10. Tag the result: `git tag vX.Y.Z`
+1. Push it to GitHub: `git push ; git push --tags`
 1. Create a vendor branch and check it out: `git checkout -b vendor --track origin/vendor`
 1. Push it to GitHub: `git push`
 1. Switch back to master (if needed): `git checkout master`
@@ -40,9 +40,9 @@ Source Commit: NNNN
 This is similar to adding a new repository but there are a few differences. Note that we cannot use `git merge --squash` here as well, because it can only squash from the beginning of the history while we need the previous import as a starting point. Therefore we have to use the `git reset` trick again. Let's assume that you have our GitHub repository `PROJECT-os2` already checked out and `upstream` that points to the original PROJECT repository is already set up.
 
 1. Switch to the vendor branch: `git checkout vendor`
-1. Fetch all new upstream commits w/o tags (to avoid name clashes): `git fetch upstream --no-tags`
 1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
 1. Inspect the output and record the original commit NNNN matching vX.Y.Z
+1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream --no-tags NNNN` (note that NNNN must be a full hex commit name)
 1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
 1. Reset HEAD back to what it was before (to restore our history): `git reset --soft ORIG_HEAD`
 1. Commit the result: `git commit`
@@ -53,8 +53,8 @@ vendor: Import vX.Y.Z.
 Source URL:    git://code.qt.io/qt/PROJECT.git
 Source Commit: NNNN
 ```
-1. Tag the result: `git tag vX.Y.Z`
-1. Push it to GitHub: `git push --tags`
+9. Tag the result: `git tag vX.Y.Z`
+1. Push it to GitHub: `git push ; git push --tags`
 1. Switch back to master (if needed): `git checkout master`
 
 If you also want to merge the new upstream version to the master branch, then also do the following (assumes the master branch):
@@ -65,7 +65,7 @@ If you also want to merge the new upstream version to the master branch, then al
 ```
 master: Merge vendor vX.Y.Z.
 ```
-1. Push it to GitHub: `git push`
+4. Push it to GitHub: `git push`
 
 ## Building Qt
 
