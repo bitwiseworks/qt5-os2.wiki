@@ -90,7 +90,11 @@ The `--branch` option is only necessary if you are a developer who intends to pu
 1. Configure the build (from the shadow build directory):  
 `sh ../qt5/configure -developer-build -opensource -confirm-license -force-debug-info -nomake examples -nomake tests -no-opengl -system-sqlite -openssl-linked`  
 The `-developer-build` option will enable the debug build by default and will generate more debug data. The two `-nomake` options will save some time by not building examples and tests. The `-sqlite` option is needed to enable using system-provided SQLite3 DLLs. The `-no-opengl` option disables the OpenGL support and is a must for now (see https://github.com/bitwiseworks/qtbase-os2/issues/12 for details).
-1. Make it: `make -jN` (where `N` is the number of CPUs on your machine).
+1. Make it: `make -jN all` (where `N` is the number of CPUs on your machine).
+
+Note that by default Qt will be configured in `debug_and_release` mode with `optimized_tools` and `debug` being the default build mode when `make` is run w/o explicit targets. `debug_and_release` means that both debug and release builds will co-exist in the same build tree. `optimized_tools` builds `qmake`, `rcc` and some other tools in `release` mode by default. This creates some non-obvious problems when building. E.g. running just `make` will fail when building `uic` and friends if the release DLLs are missing. Running `make debug` will succeed here but will fail with some tests since there are single mode tests that don't have `debug` or `release` targets. Therefore, the only safe way to go in such a configuration is `make all` which will build everything, including both release and debug (meaning it will take approximately two times longer).
+
+As an alternative, Qt may be configured for either release or debug with `-release` or `-debug` configure options, respectively. Also, optimized tools may be disabled with `-optimized-tools=no`. In such a case, `make` without targets will work fine. It is, however, recommended to have both debug and release builds for debugging purposes.
 
 ## Debugging Qt
 
