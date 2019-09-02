@@ -31,7 +31,7 @@ Source Commit: NNNN
 ```
 10. Tag the result: `git tag vX.Y.Z`
 1. Push it to GitHub: `git push ; git push --tags`
-1. Create a vendor branch: `git branch -b vendor`
+1. Create a vendor branch: `git branch vendor`
 1. Push it to GitHub: `git push -u origin vendor`
 
 ### Importing a new version of a Qt module to an OS/2 repository
