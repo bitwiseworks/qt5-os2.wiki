@@ -26,4 +26,4 @@ While working on Qt 5 for OS/2, we are glad to know that our work is being partl
 ### Sponsoring donation meter
 Below you find the current state of all fund raising campaigns to port Qt 5 to OS/2  
 We estimated that we need around 42000 €.  
-As of 11.08.2019 we collected 28750 € which is 68% of the needed money.
+As of 01.10.2019 we collected 29315 € which is 70% of the needed money.
