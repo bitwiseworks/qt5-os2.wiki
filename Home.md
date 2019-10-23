@@ -12,12 +12,15 @@ Note that the original Qt 5 source code is broken into several git submodules wh
 | -----------| ----------- | ------ | -------------- |
 | [qt5-os2](https://github.com/bitwiseworks/qt5-os2) (this one) | parent repository that brings all modules together | [visit >](https://github.com/bitwiseworks/qt5-os2/issues) | [visit >](https://github.com/bitwiseworks/qt5-os2/commits/master) |
 | [qtbase-os2](https://github.com/bitwiseworks/qtbase-os2) | submodule with basic Qt classes (Core, GUI, Network, Tools) | [visit >](https://github.com/bitwiseworks/qtbase-os2/issues) | [visit >](https://github.com/bitwiseworks/qtbase-os2/commits/master) |
+| [qtdeclarative-os2](https://github.com/bitwiseworks/qtdeclarative-os2) | submodule with QML-related classes (QML, Quick, Quick Controls, Quick Dialogs, Quick Widgets) | [visit >](https://github.com/bitwiseworks/qtdeclarative-os2/issues) | [visit >](https://github.com/bitwiseworks/qtdeclarative-os2/commits/master) |
+| [qttools-os2](https://github.com/bitwiseworks/qttools-os2) | submodule with development tools (Qt Designer, Qt linguist, command line tools and more) | [visit >](https://github.com/bitwiseworks/qttools-os2/issues) | [visit >](https://github.com/bitwiseworks/qttools-os2/commits/master) |
+| [qtsvg-os2](https://github.com/bitwiseworks/qtsvg-os2) | submodule with SVG processing classes | [visit >](https://github.com/bitwiseworks/qtsvg-os2/issues) | [visit >](https://github.com/bitwiseworks/qtsvg-os2/commits/master) |
 
 If you need to file a bug report, please use the issue tracker of a repository matching the respective Qt module using a link from the table above. If you want to check all OS/2-specific code changes please visit the commit history of each repository.
 
 ## Current status
 
-On August, 14, 2019, we released the first beta version of Qt 5 that contains a complete port of the QtBase module including all of its standard Qt demos and examples to play with. Release notes and installation instructions are available [here](https://github.com/bitwiseworks/qtbase-os2/releases/tag/v5.11.0-os2-b1).
+On October, 17, 2019, we released the second beta version of Qt 5 that updates Qt Base to version 5.13.1 and also brings three new modules of the same Qt version: Qt Declarative, Qt Tools and Qt SVG. Release notes and installation instructions are available [here](https://github.com/bitwiseworks/qt5-os2/releases/tag/v5.13.1-os2-b1).
 
 ## Sponsoring
 
