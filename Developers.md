@@ -18,7 +18,7 @@ Let's assume the Qt module name is PROJECT and the starting point for the OS/2 w
 1. Link it to the Qt repository: `git remote add upstream git://code.qt.io/qt/PROJECT.git`
 1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
 1. Inspect the output and record the original commit NNNN matching vX.Y.Z
-1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream --no-tags NNNN` (note that NNNN must be a full hex commit name)
+1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream  --depth=1 --no-tags NNNN` (note that NNNN must be a full hex commit name)
 1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
 1. Drop HEAD to make the repository empty again (w/o commits): `git update-ref -d HEAD`
 1. Create the initial commit: `git commit`
@@ -41,7 +41,7 @@ This is similar to adding a new repository but there are a few differences. Note
 1. Switch to the vendor branch: `git checkout vendor`
 1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
 1. Inspect the output and record the original commit NNNN matching vX.Y.Z
-1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream --no-tags NNNN` (note that NNNN must be a full hex commit name)
+1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream  --depth=1 --no-tags NNNN` (note that NNNN must be a full hex commit name)
 1. Check out commit NNNN to the index and working tree (will also change HEAD): `git reset --hard NNNN`
 1. Reset HEAD back to what it was before (to restore our history): `git reset --soft ORIG_HEAD`
 1. Commit the result: `git commit`
