@@ -15,6 +15,7 @@ Note that the original Qt 5 source code is broken into several git submodules wh
 | [qtdeclarative-os2](https://github.com/bitwiseworks/qtdeclarative-os2) | submodule with QML-related classes (QML, Quick, Quick Controls, Quick Dialogs, Quick Widgets) | [visit >](https://github.com/bitwiseworks/qtdeclarative-os2/issues) | [visit >](https://github.com/bitwiseworks/qtdeclarative-os2/commits/master) |
 | [qttools-os2](https://github.com/bitwiseworks/qttools-os2) | submodule with development tools (Qt Designer, Qt linguist, command line tools and more) | [visit >](https://github.com/bitwiseworks/qttools-os2/issues) | [visit >](https://github.com/bitwiseworks/qttools-os2/commits/master) |
 | [qtsvg-os2](https://github.com/bitwiseworks/qtsvg-os2) | submodule with SVG processing classes | [visit >](https://github.com/bitwiseworks/qtsvg-os2/issues) | [visit >](https://github.com/bitwiseworks/qtsvg-os2/commits/master) |
+| [qtmultimedia-os2](https://github.com/bitwiseworks/qtmultimedia-os2) | submodule with multimedia classes | [visit >](https://github.com/bitwiseworks/qtmultimedia-os2/issues) | [visit >](https://github.com/bitwiseworks/qtmultimedia-os2/commits/master) |
 
 If you need to file a bug report, please use the issue tracker of a repository matching the respective Qt module using a link from the table above. If you want to check all OS/2-specific code changes please visit the commit history of each repository.
 
