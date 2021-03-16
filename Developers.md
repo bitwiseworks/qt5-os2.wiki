@@ -30,7 +30,7 @@ Source URL:    git://code.qt.io/qt/PROJECT.git
 Source Commit: NNNN
 ```
 10. Tag the result: `git tag vX.Y.Z`
-1. Push it to GitHub: `git push ; git push --tags`
+1. Push it to GitHub: `git push && git push --tags`
 1. Create a vendor branch: `git branch vendor`
 1. Push it to GitHub: `git push -u origin vendor`
 
@@ -38,7 +38,7 @@ Source Commit: NNNN
 
 This is similar to adding a new repository but there are a few differences. Note that we cannot use `git merge --squash` here as well, because it can only squash from the beginning of the history while we need the previous import as a starting point. Therefore we have to use the `git reset` trick again. Let's assume that you have our GitHub repository `PROJECT-os2` already checked out and `upstream` that points to the original PROJECT repository is already set up.
 
-1. Switch to the vendor branch: `git checkout vendor`
+1. Switch to the vendor branch: `git checkout vendor && git pull`
 1. List original tags matching vX.Y.Z: `git ls-remote --tags upstream | grep vX.Y.Z`
 1. Inspect the output and record the original commit NNNN matching vX.Y.Z
 1. Fetch upstream commits up to and including NNNN  w/o tags (to avoid name clashes): `git fetch upstream  --depth=1 --no-tags NNNN` (note that NNNN must be a full hex commit name)
@@ -53,7 +53,7 @@ Source URL:    git://code.qt.io/qt/PROJECT.git
 Source Commit: NNNN
 ```
 9. Tag the result: `git tag vX.Y.Z`
-1. Push it to GitHub: `git push ; git push --tags`
+1. Push it to GitHub: `git push && git push --tags`
 1. Switch back to master (if needed): `git checkout master`
 
 If you also want to merge the new upstream version to the master branch, then also do the following (assumes the master branch):
