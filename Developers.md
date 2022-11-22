@@ -60,8 +60,8 @@ If you also want to merge the new upstream version to the master branch, then al
 
 1. Pull the latest master changes: `git pull`
 1. Create a branch for the **previous** version (for hot fixes & back-ports): `git branch X'.Y'.Z'`
-1. Merge everything since last time it was done: `git merge vendor`
-1. Commit the result: `git commit`
+1. Merge everything since last time it was done: `git merge vendor --no-commit`
+1. Fix conflicts (if any) and commit the result: `git commit`
 1. Use the following commit message (replace X.Y.Z with **real** values):
 ```
 Merge vendor vX.Y.Z.
